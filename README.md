@@ -51,24 +51,36 @@ This project uses the **LC25000 Lung and Colon Histopathological Image Dataset**
 - **Deployment**: Hugging Face Spaces
 - **Model**: Custom CNN Architecture
 
-## 🏗️ Model Architecture
+## 🛠️ Technical Implementation
+
+### Model Architecture
+- **Base Model**: EfficientNetB0 (pre-trained on ImageNet)
+- **Transfer Learning**: Fine-tuned on histopathological images
+- **Custom Classifier**: Dense layers on top of base model
+- **Input Size**: 224×224×3 RGB images
+- **Output**: 5-class softmax classifier
+
+### Workflow
+1. **Data Preprocessing**: Image resizing, normalization using EfficientNet preprocessing
+2. **Transfer Learning**: Leveraged pre-trained EfficientNetB0 weights
+3. **Fine-tuning**: Added custom dense layers for specific classification task
+4. **Web Interface**: Built with Gradio for easy image upload and prediction
+5. **Deployment**: Hosted on Hugging Face Spaces for public access
+
+## 🏗️ Model Architecture Details
 
 ```python
 Input (224×224×3)
     ↓
-Conv2D (32 filters) + BatchNorm + ReLU + MaxPooling
-    ↓
-Conv2D (64 filters) + BatchNorm + ReLU + MaxPooling  
-    ↓
-Conv2D (128 filters) + BatchNorm + ReLU + MaxPooling
+EfficientNetB0 Base (Pre-trained on ImageNet)
     ↓
 GlobalAveragePooling2D
     ↓
-Dense (256) + Dropout (0.5)
+Dense(512, activation='relu') + BatchNormalization + Dropout(0.5)
     ↓
-Dense (128) + Dropout (0.3)
+Dense(256, activation='relu') + Dropout(0.3)
     ↓
-Output (5 classes) + Softmax
+Dense(5, activation='softmax')  # 5-class output
 
 📈 Performance Metrics
 Note: Performance may vary based on model training
